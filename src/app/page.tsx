@@ -1,65 +1,129 @@
-import Image from "next/image";
+import { createMetadata } from "@/lib/seo";
+import { siteConfig } from "@/data/site";
+import { getFeaturedDestinations } from "@/data/destinations";
+import { getFeaturedHotels } from "@/data/hotels";
+import { getFeaturedPackages } from "@/data/packages";
+import { testimonials } from "@/data/testimonials";
+import { HeroSlider } from "@/components/home/HeroSlider";
+import { SuperSaverClub } from "@/components/home/SuperSaverClub";
+import { WhyAVN } from "@/components/home/WhyAVN";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ScrollReveal } from "@/components/shared/ScrollReveal";
+import { HotelCard } from "@/components/shared/HotelCard";
+import { DestinationCard, PackageCard } from "@/components/shared/DestinationCard";
+import { TestimonialCarousel } from "@/components/shared/Testimonials";
+import { CTABand } from "@/components/shared/CTABand";
+import { Button } from "@/components/ui/Button";
 
-export default function Home() {
+export const metadata = createMetadata({
+  title: siteConfig.name,
+  description: `${siteConfig.tagline} Book hotels, packages, and car rentals with AVN Holiday Networks — Mysore's trusted travel partner.`,
+  path: "/",
+});
+
+export default function HomePage() {
+  const featuredHotels = getFeaturedHotels().slice(0, 6);
+  const featuredDestinations = getFeaturedDestinations().slice(0, 8);
+  const featuredPackages = getFeaturedPackages().slice(0, 6);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <HeroSlider />
+
+      <SuperSaverClub />
+
+      <section className="py-20">
+        <div className="mx-auto max-w-7xl px-4 lg:px-8">
+          <ScrollReveal>
+            <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+              <SectionHeading
+                eyebrow="Super Saver Club"
+                title="Featured Hotels & Resorts"
+                description="Agent rates on hand-picked properties — representative images shown; actual property photos available on enquiry."
+              />
+              <Button href="/hotels" variant="ghost" className="shrink-0">
+                View all →
+              </Button>
+            </div>
+          </ScrollReveal>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {featuredHotels.map((hotel, i) => (
+              <ScrollReveal key={hotel.slug} delay={i * 0.05}>
+                <HotelCard hotel={hotel} />
+              </ScrollReveal>
+            ))}
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+      </section>
+
+      <section className="bg-sand py-20">
+        <div className="mx-auto max-w-7xl px-4 lg:px-8">
+          <ScrollReveal>
+            <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+              <SectionHeading
+                eyebrow="Discover India"
+                title="Popular Destinations"
+                description="From Mysore's palaces to Andaman's reefs — explore our most-loved destinations."
+              />
+              <Button href="/destinations" variant="ghost" className="shrink-0">
+                All destinations →
+              </Button>
+            </div>
+          </ScrollReveal>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {featuredDestinations.map((dest, i) => (
+              <ScrollReveal key={dest.slug} delay={i * 0.05}>
+                <DestinationCard destination={dest} />
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20">
+        <div className="mx-auto max-w-7xl px-4 lg:px-8">
+          <ScrollReveal>
+            <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+              <SectionHeading
+                eyebrow="Curated circuits"
+                title="Featured Packages"
+                description="Ready-made itineraries across Karnataka, Kerala, Sikkim, and the Andamans."
+              />
+              <Button href="/packages" variant="ghost" className="shrink-0">
+                All packages →
+              </Button>
+            </div>
+          </ScrollReveal>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {featuredPackages.map((pkg, i) => (
+              <ScrollReveal key={pkg.slug} delay={i * 0.05}>
+                <PackageCard pkg={pkg} />
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <WhyAVN />
+
+      <section className="py-20">
+        <div className="mx-auto max-w-7xl px-4 lg:px-8">
+          <ScrollReveal>
+            <SectionHeading
+              eyebrow="Guest stories"
+              title="What travellers say"
+              description="Real feedback from families and couples who've travelled with AVN Holidays."
+              align="center"
+              className="mx-auto"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </ScrollReveal>
+          <div className="mx-auto mt-12 max-w-4xl">
+            <TestimonialCarousel items={testimonials.slice(0, 5)} />
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <CTABand />
+    </>
   );
 }
